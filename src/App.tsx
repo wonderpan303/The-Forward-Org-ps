@@ -11,6 +11,7 @@ import Newsletter from "./pages/Newsletter";
 import NewsletterDetail from "./pages/NewsletterDetail";
 import ContactPage from "./pages/Contact";
 import Masterclass from "./pages/Masterclass";
+import Playbook from "./pages/Playbook";
 import NotFound from "./pages/NotFound";
 
 function MainAppContent() {
@@ -51,6 +52,7 @@ function MainAppContent() {
           <Route path="/newsletter/:id" component={NewsletterDetail} />
           <Route path="/contact" component={ContactPage} />
           <Route path="/masterclass" component={Masterclass} />
+          <Route path="/playbook" component={Playbook} />
           {/* Default fallback route pointing to beautiful 404 handler */}
           <Route path="/:rest*" component={NotFound} />
         </Switch>
