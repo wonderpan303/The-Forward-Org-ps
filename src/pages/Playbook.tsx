@@ -18,17 +18,16 @@ export default function Playbook() {
     window.open(PDF_URL, "_blank", "noopener");
     setIsDone(true);
 
-    // Only add people who said yes to the weekly email (CASL: express, opt-in consent).
-    if (consent) {
-      const listId =
-        Number(import.meta.env.VITE_BREVO_LIST_PLAYBOOK) ||
-        Number(import.meta.env.VITE_BREVO_LIST_FREEBIE) ||
-        5;
-      submitToBrevo(email, listId, {
-        FIRSTNAME: name,
-        SOURCE: "ai_delegation_playbook",
-      }).catch((err) => console.error("Brevo signup failed", err));
-    }
+    // Every signup goes to Brevo. SOURCE records whether they ticked the weekly-email box,
+    // so only opted-in contacts get the weekly newsletter (CASL express consent).
+    const listId =
+      Number(import.meta.env.VITE_BREVO_LIST_PLAYBOOK) ||
+      Number(import.meta.env.VITE_BREVO_LIST_FREEBIE) ||
+      5;
+    submitToBrevo(email, listId, {
+      FIRSTNAME: name,
+      SOURCE: consent ? "ai_delegation_playbook_optin" : "ai_delegation_playbook",
+    }).catch((err) => console.error("Brevo signup failed", err));
   };
 
   return (
